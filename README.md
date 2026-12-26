@@ -7,6 +7,12 @@
 
 **Для работы нужны две программы:** это приложение на планшете и **PulseDeck** на компьютере с Windows.
 
+![Главный экран: часы, плеер и показатели компьютера](app-legacy/docs/screenshots/main.png)
+
+| Настройки | Обновления |
+| --- | --- |
+| ![Настройки](app-legacy/docs/screenshots/settings.png) | ![Проверка обновлений](app-legacy/docs/screenshots/updates.png) |
+
 ## Скачать
 
 | Куда | Что | Ссылка |
