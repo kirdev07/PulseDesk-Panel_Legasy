@@ -1,0 +1,29 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/app-legacy/build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+
+# Release signing: never commit the key or its passwords; keep a backup elsewhere
+/keystore/
+/keystore.properties
+*.jks
+
+# IDE and Kotlin caches
+.idea/
+.kotlin/
+
+# Release APKs for GitHub Releases (uploaded there, not committed)
+/dist/
