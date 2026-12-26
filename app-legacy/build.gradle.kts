@@ -1,5 +1,12 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
+}
+
+// Release key: keystore.properties next to the project (never in git). Without it only debug builds.
+val signing = Properties().apply {
+    rootProject.file("keystore.properties").takeIf { it.isFile }?.inputStream()?.use { load(it) }
 }
 
 android {
@@ -16,6 +23,28 @@ android {
         targetSdk = 19
         versionCode = 4
         versionName = "1.0.7-legacy"
+    }
+
+    signingConfigs {
+        if (signing.containsKey("storeFile")) {
+            create("release") {
+                storeFile = rootProject.file(signing.getProperty("storeFile"))
+                storePassword = signing.getProperty("storePassword")
+                keyAlias = signing.getProperty("keyAlias")
+                keyPassword = signing.getProperty("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.findByName("release")
+        }
+    }
+
+    lint {
+        // targetSdk 19 is intentional: this app is only for Android 4.4-7.1 and is not on Google Play.
+        disable += "ExpiredTargetSdkVersion"
     }
 
     compileOptions {
