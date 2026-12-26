@@ -80,6 +80,7 @@ final class LegacyUpdater {
         String name = "pulsedeck-legacy-update.apk";
         File target = context.getFileStreamPath(name);
         Request request = new Request.Builder().url(release.apkUrl)
+                .header("Accept", "application/octet-stream")
                 .header("User-Agent", "PulseDeck-Legacy").build();
         try (Response response = plainClient(context).newCall(request).execute()) {
             if (!response.isSuccessful()) throw new IOException("GitHub: HTTP " + response.code());
@@ -144,13 +145,14 @@ final class LegacyUpdater {
         return result;
     }
 
+    /** The API address of the asset: the github.com download link uses a root Android 4.4 lacks. */
     private static String apkAsset(JSONArray assets) {
         if (assets == null) return null;
         for (int i = 0; i < assets.length(); i++) {
             JSONObject asset = assets.optJSONObject(i);
             if (asset == null) continue;
-            String url = asset.optString("browser_download_url", "");
-            if (url.endsWith(".apk")) return url;
+            String url = asset.optString("url", "");
+            if (asset.optString("name", "").endsWith(".apk") && !url.isEmpty()) return url;
         }
         return null;
     }

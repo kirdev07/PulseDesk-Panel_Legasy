@@ -21,8 +21,8 @@ android {
         // Android 8+ devices use the main app (:app).
         maxSdk = 25
         targetSdk = 19
-        versionCode = 4
-        versionName = "1.0.7-legacy"
+        versionCode = 5
+        versionName = "1.0.8-legacy"
     }
 
     signingConfigs {
